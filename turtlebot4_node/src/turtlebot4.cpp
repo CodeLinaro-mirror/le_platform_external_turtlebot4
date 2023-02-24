@@ -241,11 +241,18 @@ void Turtlebot4::run()
  */
 void Turtlebot4::display_timer(const std::chrono::milliseconds timeout)
 {
+  static uint8_t counter = 0;
   display_timer_ = this->create_wall_timer(
     timeout,
-    [this]() -> void
+    [this, counter]() -> void
     {
       display_->spin_once();
+      // Force update display at 1hz
+      if (counter++ == 20)
+      {
+        display_->request_update();
+        counter = 0;
+      }
     });
 }
 
